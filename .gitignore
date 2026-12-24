@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+packages/*/lib/
+packages/*/bin/
+packages/browser/wasm/*.wasm
+packages/lsp/wasm/*.wasm
+examples/*
+dist/
+
+# Keep checked-in Go WASM runtime
+!packages/browser/wasm/wasm_exec.js
+!packages/lsp/wasm/wasm_exec.js
+
+# Packaged editor artifacts
+editors/vscode/*.vsix
+
+# Caches & logs
+.vite/
+.cache/
+.turbo/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

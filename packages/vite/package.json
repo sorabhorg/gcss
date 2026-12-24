@@ -1,0 +1,65 @@
+{
+  "name": "@gcss/vite",
+  "version": "1.0.1",
+  "description": "Independent Vite 6 plugin for direct .gcss imports using the native dotgcss compiler binary.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "author": {
+    "name": "sorabh",
+    "email": "support@sorabh.org",
+    "url": "https://sorabh.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorabhorg/dotgcss.git",
+    "directory": "packages/vite"
+  },
+  "homepage": "https://github.com/sorabhorg/dotgcss#readme",
+  "bugs": {
+    "url": "https://github.com/sorabhorg/dotgcss/issues"
+  },
+  "keywords": [
+    "dotgcss",
+    "gcss",
+    "vite",
+    "vite-plugin",
+    "css",
+    "stylesheet"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./lib/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "dotgcss": "workspace:*"
+  },
+  "peerDependencies": {
+    "vite": "^6.0.0"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.js vite",
+    "typecheck": "tsc -p ../../tsconfig.json --noEmit",
+    "test:unit": "node ../../scripts/test.js vite-unit",
+    "test:integration": "node ../../scripts/test.js vite-integration",
+    "test": "node ../../scripts/test.js vite-unit && node ../../scripts/test.js vite-integration",
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('lib',{recursive:true,force:true}))\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

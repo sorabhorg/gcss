@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "gcss.injection",
+  "injectionSelector": "L:source.gcss -comment -string",
+  "patterns": [
+    { "include": "source.gcss#comments" },
+    { "include": "source.gcss#interpolation" },
+    { "include": "source.gcss#gcss-directives" },
+    { "include": "source.gcss#gcss-enum" },
+    { "include": "source.gcss#gcss-variables" },
+    { "include": "source.gcss#gcss-compile-nesting" },
+    { "include": "source.gcss#gcss-placeholder" },
+    { "include": "source.gcss#gcss-modifiers" },
+    { "include": "source.gcss#gcss-operators" },
+    { "include": "source.gcss#gcss-native-packages" },
+    { "include": "source.gcss#gcss-types" }
+  ]
+}

@@ -1,0 +1,10 @@
+.vscodeignore
+*.vsix
+fileicons/**
+node_modules/**
+src/**
+test/**
+scripts/**
+tsconfig.json
+out/**
+dist/core/**

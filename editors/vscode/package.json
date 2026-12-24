@@ -1,0 +1,72 @@
+{
+  "name": "dotgcss",
+  "displayName": "GCSS",
+  "description": "Native CSS and GCSS (.gcss) language support with syntax highlighting, IntelliSense, hover, color previews, diagnostics, formatting, and @gcss/lsp integration.",
+  "version": "1.0.1",
+  "publisher": "dotgcss",
+  "license": "Apache-2.0",
+  "icon": "images/logo.png",
+  "main": "./dist/extension.js",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sorabhorg/dotgcss.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onLanguage:gcss"
+  ],
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "gcss",
+        "aliases": [
+          "GCSS",
+          "gcss"
+        ],
+        "extensions": [
+          ".gcss"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/leng.svg",
+          "dark": "./images/leng.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gcss",
+        "scopeName": "source.gcss",
+        "path": "./syntaxes/gcss.tmLanguage.json"
+      },
+      {
+        "scopeName": "gcss.injection",
+        "path": "./syntaxes/gcss.injection.tmLanguage.json",
+        "injectTo": [
+          "source.gcss"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build.js && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "vscode-css-languageservice": "^6.3.6",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

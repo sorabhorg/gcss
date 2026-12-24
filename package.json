@@ -1,0 +1,41 @@
+{
+  "name": "dotgcss",
+  "version": "1.0.1",
+  "description": "Generalized Cascading Style Sheets (dotgcss) repository",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "sorabh",
+    "email": "support@sorabh.org",
+    "url": "https://sorabh.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorabhorg/dotgcss.git"
+  },
+  "homepage": "https://github.com/sorabhorg/dotgcss#readme",
+  "bugs": {
+    "url": "https://github.com/sorabhorg/dotgcss/issues"
+  },
+  "keywords": [
+    "dotgcss",
+    "gcss",
+    "css",
+    "compiler",
+    "stylesheet"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "pnpm -r --filter \"./packages/*\" clean"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^6.4.6"
+  }
+}

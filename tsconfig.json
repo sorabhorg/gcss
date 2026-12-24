@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@gcss/browser": ["./packages/browser/src/index.ts"],
+      "@gcss/lsp": ["./packages/lsp/src/index.ts"],
+      "@gcss/lsp/server": ["./packages/lsp/src/server.ts"],
+      "dotgcss": ["./packages/dotgcss/src/index.ts"],
+      "@gcss/vite": ["./packages/vite/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts"]
+}

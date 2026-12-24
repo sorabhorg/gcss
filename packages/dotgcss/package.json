@@ -1,0 +1,70 @@
+{
+  "name": "dotgcss",
+  "version": "1.0.1",
+  "description": "Node.js SDK and CLI wrapper for the GCSS compiler with optional OS/arch native binaries.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "author": {
+    "name": "sorabh",
+    "email": "support@sorabh.org",
+    "url": "https://sorabh.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sorabhorg/dotgcss.git",
+    "directory": "packages/dotgcss"
+  },
+  "homepage": "https://github.com/sorabhorg/dotgcss#readme",
+  "bugs": {
+    "url": "https://github.com/sorabhorg/dotgcss/issues"
+  },
+  "keywords": [
+    "dotgcss",
+    "gcss",
+    "css",
+    "compiler",
+    "stylesheet"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./lib/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "gcss": "./bin/gcss.js"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@gcss/browser": "workspace:*"
+  },
+  "optionalDependencies": {
+    "@gcss/win32-x64": "1.0.1",
+    "@gcss/win32-arm64": "1.0.1",
+    "@gcss/linux-x64": "1.0.1",
+    "@gcss/linux-arm64": "1.0.1",
+    "@gcss/darwin-x64": "1.0.1",
+    "@gcss/darwin-arm64": "1.0.1"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.js dotgcss",
+    "typecheck": "tsc -p ../../tsconfig.json --noEmit",
+    "clean": "node -e \"import('node:fs').then(fs=>{fs.rmSync('lib',{recursive:true,force:true});fs.rmSync('bin',{recursive:true,force:true});})\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

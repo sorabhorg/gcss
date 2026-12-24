@@ -1,0 +1,19 @@
+# JS/TS workspace packages.
+# Go modules are configured in go.work.
+packages:
+  - examples
+  - packages/browser
+  - packages/dotgcss
+  - packages/lsp
+  - packages/vite
+nodeLinker: hoisted
+allowBuilds:
+  "@parcel/watcher": false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@gcss/darwin-arm64@1.0.1'
+  - '@gcss/darwin-x64@1.0.1'
+  - '@gcss/linux-arm64@1.0.1'
+  - '@gcss/linux-x64@1.0.1'
+  - '@gcss/win32-arm64@1.0.1'
+  - '@gcss/win32-x64@1.0.1'

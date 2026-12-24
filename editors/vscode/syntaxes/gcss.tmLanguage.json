@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GCSS",
+  "scopeName": "source.gcss",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#interpolation" },
+    { "include": "#gcss-directives" },
+    { "include": "#gcss-enum" },
+    { "include": "#gcss-variables" },
+    { "include": "#gcss-compile-nesting" },
+    { "include": "#gcss-placeholder" },
+    { "include": "#gcss-modifiers" },
+    { "include": "#gcss-operators" },
+    { "include": "#gcss-native-packages" },
+    { "include": "#gcss-types" },
+    { "include": "source.css" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.gcss",
+          "begin": "/\\*\\*(?!/)",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "name": "storage.type.class.jsdoc.gcss",
+              "match": "@(param|returns?|example|deprecated|since|see|author|public)\\b"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.gcss-only.gcss",
+          "begin": "/\\$",
+          "end": "\\$/"
+        },
+        {
+          "name": "comment.line.double-slash.gcss",
+          "match": "(?<!:)//.*$",
+          "captures": {
+            "0": {
+              "patterns": [
+                {
+                  "name": "storage.type.annotation.gcss",
+                  "match": "@gcss-(ignore|expect-error)\\b"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "comment.block.important.css",
+          "begin": "/\\*!",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.block.css",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "name": "meta.interpolation.gcss",
+          "begin": "(#\\{|\\{\\$|\\{\\?)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.template-expression.begin.gcss" }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.template-expression.end.gcss" }
+          },
+          "patterns": [
+            { "include": "#gcss-variables" },
+            { "include": "#gcss-operators" },
+            { "include": "#gcss-native-packages" },
+            { "include": "source.css" }
+          ]
+        }
+      ]
+    },
+    "gcss-directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.gcss",
+          "match": "@(use|export|forward|public|type|alias|each|if|else|match|case|default|break|continue|function|return|mixin|include|content|emit|extend|warn|debug|error|assert)\\b"
+        },
+        {
+          "name": "keyword.control.clause.gcss",
+          "match": "\\b(from|as|in|and|or|not)\\b"
+        }
+      ]
+    },
+    "gcss-enum": {
+      "match": "(\\$enum)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "keyword.declaration.enum.gcss" },
+        "2": { "name": "entity.name.type.enum.gcss" }
+      }
+    },
+    "gcss-variables": {
+      "match": "\\$[A-Za-z_][A-Za-z0-9_-]*",
+      "name": "variable.other.gcss"
+    },
+    "gcss-compile-nesting": {
+      "match": "\\^&",
+      "name": "keyword.operator.nesting.compile-time.gcss"
+    },
+    "gcss-placeholder": {
+      "match": "(?<=^|[\\s,{])%[A-Za-z_][A-Za-z0-9_-]*",
+      "name": "entity.other.attribute-name.placeholder.gcss"
+    },
+    "gcss-modifiers": {
+      "match": "!(default|global|optional)\\b",
+      "name": "storage.modifier.gcss"
+    },
+    "gcss-operators": {
+      "match": "\\|>|=>|\\?\\?|==|!=|<=|>=",
+      "name": "keyword.operator.gcss"
+    },
+    "gcss-native-packages": {
+      "patterns": [
+        {
+          "name": "string.quoted.package.gcss",
+          "match": "(['\"])(?:gcss:(?:math|string|map|list|color|path|meta|css|unit|regex|selector|media|supports|fn|url)|(?:math|string|map|list|color|path|meta|css|unit|regex|selector|media|supports|fn|url):gcss)\\1"
+        },
+        {
+          "name": "support.class.namespace.gcss",
+          "match": "\\b(math|string|map|list|color|path|meta|css|unit|regex|selector|media|supports|fn|url)(?=\\.)"
+        },
+        {
+          "name": "support.function.math.gcss",
+          "match": "\\bmath(?=\\()"
+        }
+      ]
+    },
+    "gcss-types": {
+      "match": "\\b(Any|Dimension|String|Identifier|Number|Integer|Boolean|Null|List|Tuple|Map|Record|Color|Length|Percentage|LengthPercentage|Angle|Time|Frequency|Resolution|Flex|Ratio|Selector|Url|Image|Shadow|Transform|Easing|Position|Style|Function|range)\\b",
+      "name": "support.type.gcss"
+    }
+  }
+}
