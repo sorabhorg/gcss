@@ -1,40 +1,25 @@
 # Support
 
-Need help using GCSS (`dotgcss`)? Use the channels below depending on your question.
+If you need help using GCSS, start with the documentation and examples before
+opening an issue.
 
-## Documentation
+## Documentation & Examples
 
-- **Repository Overview:** [README.md](./README.md)
-- **Packages:**
-  - [dotgcss (Node.js SDK & CLI)](./packages/dotgcss/README.md)
-  - [@gcss/browser (Browser/WASM compiler)](./packages/browser/README.md)
-  - [@gcss/lsp (Standalone WASM Language Service & LSP)](./packages/lsp/README.md)
-  - [@gcss/vite (Vite 6 plugin)](./packages/vite/README.md)
-  - [VS Code Extension](./editors/vscode/README.md)
+- [README](./README.md) — overview, installation, and basic CLI usage
+- [Examples](./examples) — sample `.gcss` stylesheets covering modules, types, directives, operators, and syntax
+- [VS Code Extension](./editors/vscode) — editor setup and features for `.gcss` files
+- Package READMEs for specific integrations: [`dotgcss`](./packages/dotgcss/README.md), [`@gcss/browser`](./packages/browser/README.md), [`@gcss/lsp`](./packages/lsp/README.md), and [`@gcss/vite`](./packages/vite/README.md)
 
-## Where to Ask Questions
+## Getting Help
 
-- **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/sorabhorg/dotgcss/issues)
-- **General Inquiries:** [support@sorabh.org](mailto:support@sorabh.org)
-- **Security Vulnerabilities:** Do **not** open a public issue — follow [SECURITY.md](./SECURITY.md).
-- **Code of Conduct Reports:** [support@sorabh.org](mailto:support@sorabh.org) (see [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)).
+- **Bugs and feature requests:** [GitHub Issues](https://github.com/sorabhorg/gcss/issues)
+- **General inquiries:** [support@sorabh.org](mailto:support@sorabh.org)
 
-## Common Troubleshooting
+When reporting a bug, please include your GCSS version (`gcss --version`),
+operating system, Node.js version, a minimal `.gcss` reproduction, and the
+actual vs. expected output.
 
-### `gcss` CLI falls back to WASM or fails on relative `@use` / `@forward`
-WASM fallback runs without filesystem access, so relative imports (`@use "./tokens";`), `watch`, and `init` require a native `gcss` binary:
-- Install the matching optional platform package (`@gcss/win32-x64`, `@gcss/win32-arm64`, `@gcss/linux-x64`, `@gcss/linux-arm64`, `@gcss/darwin-x64`, or `@gcss/darwin-arm64`), or
-- Set `GCSS_BINARY_PATH` to the path of a compatible native `gcss` executable (`>= 1.0.1`).
+## Security & Conduct Reports
 
-### `@gcss/vite` fails to start
-`@gcss/vite` requires Vite `^6.0.0` and a native `gcss` binary (`>= 1.0.1`). It intentionally does not fall back to WASM.
-
-### `@gcss/lsp` cannot locate `gcss-lsp.wasm`
-Ensure `packages/lsp/wasm/gcss-lsp.wasm` is present or set `GCSS_LSP_WASM_PATH` when launching the Node.js stdio server or `gcss-lsp` CLI.
-
-### Reporting Useful Bug Details
-Please include:
-1. Command or package version (`gcss --version`, `gcss-lsp --version`, or `package.json` version)
-2. Runtime mode (native binary vs WASM fallback)
-3. OS, architecture, Node.js version, and browser/editor version (if applicable)
-4. Minimal `.gcss` snippet reproducing the issue and full diagnostic output
+- **Security vulnerabilities:** Report privately by following [SECURITY.md](./SECURITY.md). Do not open a public issue.
+- **Code of Conduct violations:** Email [support@sorabh.org](mailto:support@sorabh.org) as described in [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
