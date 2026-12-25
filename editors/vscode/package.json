@@ -1,7 +1,7 @@
 {
   "name": "dotgcss",
   "displayName": "GCSS",
-  "description": "Native CSS and GCSS (.gcss) language support with syntax highlighting, IntelliSense, hover, color previews, diagnostics, formatting, and @gcss/lsp integration.",
+  "description": "Native CSS and GCSS (.gcss / _*.gcss) language support with diagnostics, quick fixes, type-based suggestions, build menu, and gcss.config.json settings.",
   "version": "1.0.1",
   "publisher": "dotgcss",
   "license": "Apache-2.0",
@@ -10,13 +10,14 @@
   "type": "commonjs",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sorabhorg/dotgcss.git"
+    "url": "https://github.com/sorabhorg/gcss.git"
   },
   "engines": {
     "vscode": "^1.85.0"
   },
   "activationEvents": [
-    "onLanguage:gcss"
+    "onLanguage:gcss",
+    "workspaceContains:gcss.config.json"
   ],
   "categories": [
     "Programming Languages"
@@ -52,12 +53,258 @@
           "source.gcss"
         ]
       }
+    ],
+    "commands": [
+      {
+        "command": "gcss.buildFile",
+        "category": "GCSS",
+        "title": "Build Current File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "gcss.buildProject",
+        "category": "GCSS",
+        "title": "Build Project (gcss.config.json)",
+        "icon": "$(layers)"
+      },
+      {
+        "command": "gcss.toggleWatch",
+        "category": "GCSS",
+        "title": "Start / Stop Watch",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "gcss.toggleAutoCompile",
+        "category": "GCSS",
+        "title": "Toggle Auto Compile",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "gcss.initConfig",
+        "category": "GCSS",
+        "title": "Create gcss.config.json from Settings",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "gcss.openConfig",
+        "category": "GCSS",
+        "title": "Open gcss.config.json",
+        "icon": "$(json)"
+      },
+      {
+        "command": "gcss.syncSettingsToConfig",
+        "category": "GCSS",
+        "title": "Sync Settings to gcss.config.json",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gcss.syncConfigToSettings",
+        "category": "GCSS",
+        "title": "Load gcss.config.json into Settings",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gcss.formatDocument",
+        "category": "GCSS",
+        "title": "Format Document",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "gcss.previewDoc",
+        "category": "GCSS",
+        "title": "Preview GCSSDoc",
+        "icon": "$(book)"
+      },
+      {
+        "command": "gcss.showDiagnostics",
+        "category": "GCSS",
+        "title": "Show Compiler Diagnostics",
+        "icon": "$(output)"
+      },
+      {
+        "command": "gcss.openSettings",
+        "category": "GCSS",
+        "title": "Open GCSS Settings",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "gcss.buildFile",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "1_build@1"
+        },
+        {
+          "command": "gcss.buildProject",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "1_build@2"
+        },
+        {
+          "command": "gcss.toggleWatch",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "2_watch@1"
+        },
+        {
+          "command": "gcss.toggleAutoCompile",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "2_watch@2"
+        },
+        {
+          "command": "gcss.initConfig",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "3_config@1"
+        },
+        {
+          "command": "gcss.openConfig",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "3_config@2"
+        },
+        {
+          "command": "gcss.syncSettingsToConfig",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "3_config@3"
+        },
+        {
+          "command": "gcss.syncConfigToSettings",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "3_config@4"
+        },
+        {
+          "command": "gcss.formatDocument",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "4_tools@1"
+        },
+        {
+          "command": "gcss.previewDoc",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "4_tools@2"
+        },
+        {
+          "command": "gcss.showDiagnostics",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "4_tools@3"
+        },
+        {
+          "command": "gcss.openSettings",
+          "when": "editorLangId == gcss || resourceExtname == .gcss",
+          "group": "5_settings@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gcss.buildFile",
+          "when": "resourceExtname == .gcss",
+          "group": "7_gcss@1"
+        },
+        {
+          "command": "gcss.buildProject",
+          "when": "resourceExtname == .gcss || resourceFilename == gcss.config.json",
+          "group": "7_gcss@2"
+        },
+        {
+          "command": "gcss.openConfig",
+          "when": "resourceExtname == .gcss",
+          "group": "7_gcss@3"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "GCSS: Auto Save & Compile",
+        "properties": {
+          "gcss.autoSave": {
+            "type": "boolean",
+            "default": false,
+            "description": "Automatically save modified .gcss and _*.gcss files after editing."
+          },
+          "gcss.autoSaveDelay": {
+            "type": "number",
+            "default": 500,
+            "minimum": 100,
+            "description": "Delay in milliseconds before auto-saving a modified .gcss file."
+          },
+          "gcss.autoCompile": {
+            "type": "boolean",
+            "default": false,
+            "description": "Automatically compile .gcss files after saving."
+          },
+          "gcss.autoCompileDelay": {
+            "type": "number",
+            "default": 300,
+            "minimum": 0,
+            "description": "Delay in milliseconds before auto-compiling after saving."
+          },
+          "gcss.skipPartials": {
+            "type": "boolean",
+            "default": true,
+            "description": "When building a partial (_<fileName>.gcss), rebuild via gcss.config.json instead of emitting a standalone _<fileName>.css file."
+          },
+          "gcss.showOutputOnError": {
+            "type": "boolean",
+            "default": true,
+            "description": "Reveal the GCSS output panel with formatted compiler diagnostics when a build fails."
+          }
+        }
+      },
+      {
+        "title": "GCSS: Output & gcss.config.json",
+        "properties": {
+          "gcss.configPath": {
+            "type": "string",
+            "default": "gcss.config.json",
+            "description": "Path to gcss.config.json relative to the workspace root."
+          },
+          "gcss.useConfigFile": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use gcss.config.json values when the file exists in the workspace."
+          },
+          "gcss.outputDir": {
+            "type": "string",
+            "default": "./dist",
+            "description": "Default output directory for compiled CSS (mirrors outDir in gcss.config.json)."
+          },
+          "gcss.include": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "./**/*.gcss"
+            ],
+            "description": "Entry files or glob patterns to compile (mirrors include in gcss.config.json)."
+          },
+          "gcss.minify": {
+            "type": "boolean",
+            "default": false,
+            "description": "Minify compiled CSS output (mirrors minify in gcss.config.json)."
+          },
+          "gcss.sourcemap": {
+            "type": "boolean",
+            "default": false,
+            "description": "Generate Source Map v3 (.css.map) files (mirrors sourcemap in gcss.config.json)."
+          },
+          "gcss.banner": {
+            "type": "string",
+            "default": "",
+            "description": "Optional comment banner prepended to compiled CSS output (mirrors banner in gcss.config.json)."
+          },
+          "gcss.syncConfigOnSettingsChange": {
+            "type": "boolean",
+            "default": false,
+            "description": "Automatically update an existing gcss.config.json when GCSS build settings change in VS Code."
+          }
+        }
+      }
     ]
   },
   "scripts": {
     "build": "node scripts/build.js",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/build.js && node --test test/*.test.mjs"
+    "test": "node scripts/build.js && node --test test/*.test.mjs",
+    "vscode:prepublish": "node scripts/build.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
   },
   "dependencies": {
     "vscode-css-languageservice": "^6.3.6",
