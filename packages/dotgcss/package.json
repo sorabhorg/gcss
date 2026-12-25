@@ -1,6 +1,6 @@
 {
   "name": "dotgcss",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Node.js SDK and CLI wrapper for the GCSS compiler with optional OS/arch native binaries.",
   "license": "Apache-2.0",
   "type": "module",
@@ -49,7 +49,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@gcss/browser": "workspace:*"
+    "@gcss/browser": "1.0.1"
   },
   "optionalDependencies": {
     "@gcss/win32-x64": "1.0.1",
