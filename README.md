@@ -1,57 +1,88 @@
-# GCSS (`dotgcss`)
+<h1><img width="88" alt="GCSS" src="./editors/vscode/images/leng.svg" /> GCSS</h1>
 
-Public JavaScript/TypeScript packages, tooling, examples, and VS Code extension for **GCSS** (`.gcss`) — a typed, modular, compiled stylesheet language that compiles to standard CSS with optional Source Map v3 output.
+[![npm version](https://img.shields.io/npm/v/dotgcss?label=dotgcss)](https://www.npmjs.com/package/dotgcss)
+&nbsp;&nbsp;
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+&nbsp;&nbsp;
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
+&nbsp;&nbsp;
+[![GitHub Issues](https://img.shields.io/github/issues/sorabhorg/gcss?label=issues)](https://github.com/sorabhorg/gcss/issues)
+GCSS (`.gcss`) is a typed, modular stylesheet language that compiles to
+standard CSS, with optional Source Map v3 output. It adds typed variables,
+scoped module imports, mixins, and compile-time math while remaining compatible
+with modern CSS.
 
-> **Version:** `1.0.1` · **License:** [Apache-2.0](./LICENSE) · **Node.js:** `>= 20.0.0`
+```scss
+// _tokens.gcss
+@public $brand: Color = #2563eb;
+@public $palette: Map = { primary: #2563eb, danger: #dc2626 };
+$internal-secret: #000000;
 
-## Packages
-
-| Package | Path | Purpose |
-| --- | --- | --- |
-| [`dotgcss`](./packages/dotgcss) | `packages/dotgcss` | Node.js SDK and `gcss` CLI wrapper (native `@gcss/<platform>-<arch>` binary with automatic WASM fallback via `@gcss/browser`) |
-| [`@gcss/browser`](./packages/browser) | `packages/browser` | Standalone browser/WebAssembly compiler runtime (`gcss.wasm` + `wasm_exec.js`) |
-| [`@gcss/lsp`](./packages/lsp) | `packages/lsp` | Standalone WebAssembly Language Service and stdio `gcss-lsp` JSON-RPC server (`gcss-lsp.wasm` + `wasm_exec.js`) |
-| [`@gcss/vite`](./packages/vite) | `packages/vite` | Vite 6 plugin for direct `.gcss` imports using the native `dotgcss` compiler binary |
-
-### Editor Extension & Examples
-
-- **VS Code Extension:** [`editors/vscode/`](./editors/vscode) — native CSS + GCSS syntax highlighting, IntelliSense, hover, color previews, diagnostics, formatting, and `@gcss/lsp` integration.
-- **Examples:** [`examples/`](./examples) — sample `.gcss` files covering comments, directives, invalid fixtures, modules, native packages, operators, syntax, and types.
-
-## Architecture Notes
-
-- `@gcss/browser` (compiler WASM) and `@gcss/lsp` (language server WASM) are **independent packages** with no cross-dependency and can initialize side-by-side in the same browser context.
-- `@gcss/vite` depends on `dotgcss` only and never bundles WASM into production browser output.
-- The private Go compiler, native platform binaries, and WASM sources live outside this repository.
-
-## Development
-
-```bash
-# Install workspace dependencies
-pnpm install
-
-# Build all packages (esbuild + .d.ts declarations)
-pnpm build
-# Or build a single package: browser | lsp | dotgcss | vite
-node scripts/build.js dotgcss
-
-# Typecheck all packages via root tsconfig.json
-pnpm typecheck
-
-# Run examples
-cd examples
-pnpm gcss     # compiles ./modules/index.gcss (requires native binary for relative @use)
-pnpm build    # compiles ./gcss.config.json (includes invalid/ negative fixtures)
+@public @mixin pill() {
+  border-radius: 999px;
+}
 ```
 
-### Environment Overrides
+```scss
+// index.gcss
+@use { $brand, $palette.danger as danger, pill } from "./tokens";
+@use "gcss:math";
 
-- `GCSS_BINARY_PATH` — path to a native `gcss` compiler binary (overrides optional package lookup and WASM fallback).
-- `GCSS_LSP_WASM_PATH` — path to `gcss-lsp.wasm` when running `@gcss/lsp/server` or the `gcss-lsp` CLI.
+.badge {
+  background-color: $brand;
+  border-color: $danger;
+  padding: math(2px * 3) math(4px * 3);
+  @include pill();
+}
+```
+
+```css
+.badge {
+  background-color: #2563eb;
+  border-color: #dc2626;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+```
+
+[npm]: https://www.npmjs.com/
+[pnpm]: https://pnpm.io/
+
+## Install
+
+Requires Node.js `>= 20.0.0`. Install the [`dotgcss`](https://www.npmjs.com/package/dotgcss)
+package globally for the `gcss` command, or add it to a project:
+
+```bash
+# Global CLI
+npm install -g dotgcss
+```
+
+# Or per-project
+
+```bash
+pnpm add -D dotgcss
+```
+
+## Learn GCSS
+
+GCSS can also be called programmatically from Node.js via `dotgcss`. See the
+[dotgcss package guide](./packages/dotgcss/README.md) for SDK usage.
+
+Explore sample `.gcss` files covering comments,
+directives, invalid fixtures, modules, native packages, operators, syntax, and
+types, or install the [VS Code extension](./editors/vscode) for syntax
+highlighting, IntelliSense, hover, color previews, diagnostics, and formatting.
+
+---
 
 ## Documentation & Community
 
 - [Contributing Guide](./CONTRIBUTING.md)
+- [VS Code Extension](./editors/vscode) — syntax highlighting, IntelliSense, hover, color previews, diagnostics, and formatting for `.gcss` files
+- Package guides: [`dotgcss`](./packages/dotgcss/README.md), [`@gcss/browser`](./packages/browser/README.md), [`@gcss/lsp`](./packages/lsp/README.md), and [`@gcss/vite`](./packages/vite/README.md)
+- [Support](./SUPPORT.md) — help channels and issue reporting
+- [Contributing](./CONTRIBUTING.md) — development setup and pull request guidelines
 - [Code of Conduct](./CODE_OF_CONDUCT.md)
 - [Security Policy](./SECURITY.md)
 - [Support](./SUPPORT.md)
@@ -61,3 +92,4 @@ pnpm build    # compiles ./gcss.config.json (includes invalid/ negative fixtures
 
 - **sorabh** — [support@sorabh.org](mailto:support@sorabh.org) · [https://sorabh.org](https://sorabh.org)
 - Issues: [https://github.com/sorabhorg/dotgcss/issues](https://github.com/sorabhorg/dotgcss/issues)
+- [License](./LICENSE) — Apache License, Version 2.0
