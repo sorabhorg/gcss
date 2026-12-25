@@ -17,3 +17,4 @@ minimumReleaseAgeExclude:
   - '@gcss/linux-x64@1.0.1'
   - '@gcss/win32-arm64@1.0.1'
   - '@gcss/win32-x64@1.0.1'
+  - '@gcss/browser@1.0.1'
