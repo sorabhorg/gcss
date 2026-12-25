@@ -1,71 +1,60 @@
-# Contributing to GCSS (`dotgcss`)
+# Contributing to GCSS
 
-Thank you for your interest in contributing to GCSS! This repository hosts the public npm packages, examples, and VS Code extension.
+Thank you for contributing to GCSS. Before participating, please read the
+[Code of Conduct](./CODE_OF_CONDUCT.md).
 
-Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) before participating.
+Do not report security vulnerabilities through public issues. Follow the
+[Security Policy](./SECURITY.md) instead.
 
-## Repository Layout
+## Reporting Bugs
 
-```text
-gcss/
-├── packages/
-│   ├── browser/     # @gcss/browser — compiler WASM runtime only
-│   ├── lsp/         # @gcss/lsp — standalone WASM Language Service & stdio server
-│   ├── dotgcss/     # dotgcss — Node.js SDK & gcss CLI wrapper
-│   └── vite/        # @gcss/vite — Vite 6 plugin (compiler-only, native binary)
-├── editors/
-│   └── vscode/      # VS Code extension (independent package)
-├── examples/        # Sample .gcss files and invalid negative fixtures
-├── scripts/
-│   └── build.js     # Centralized esbuild + tsc (.d.ts) build runner
-├── package.json
-├── pnpm-workspace.yaml
-└── tsconfig.json    # Shared workspace TypeScript config
-```
+Search existing [GitHub Issues](https://github.com/sorabhorg/gcss/issues) before
+opening a new report. Include:
 
-### Package Boundaries
+- GCSS version (`gcss --version`)
+- Operating system, architecture, and Node.js version
+- A minimal `.gcss` snippet or project configuration that reproduces the issue
+- Actual vs. expected output, including any diagnostic messages
 
-- Do **not** add compiler Go sources to this repository.
-- Keep `@gcss/browser` strictly compiler-only (no LSP code or exports).
-- Keep `@gcss/lsp` independent of `@gcss/browser`, `dotgcss`, and native LSP binaries.
-- Keep `@gcss/vite` compiler-only and free of browser/WASM imports.
+## Proposing Features
 
-## Prerequisites
+For new features or breaking changes, open an issue on
+[GitHub Issues](https://github.com/sorabhorg/gcss/issues) first to discuss the
+design and scope before starting a large pull request.
 
-- **Node.js** `>= 20.0.0`
-- **pnpm** `>= 9` (workspace uses `pnpm-workspace.yaml` and `nodeLinker: hoisted`)
-- Optional: a native `gcss` binary set via `GCSS_BINARY_PATH` for testing relative `@use` / `@forward` imports and `@gcss/vite`.
+## Development Setup
 
-## Local Setup
+### Prerequisites
+
+- Node.js `>= 20.0.0`
+- pnpm
+
+### Common Commands
 
 ```bash
+# Install dependencies
 pnpm install
+
+# Build workspace packages
 pnpm build
-pnpm typecheck
-```
 
-### Useful Commands
-
-```bash
-# Build all public packages (bundles + .d.ts)
-node scripts/build.js
-
-# Build a single package
-node scripts/build.js browser
-node scripts/build.js lsp
-node scripts/build.js dotgcss
-node scripts/build.js vite
-
-# Typecheck workspace
+# Typecheck workspace packages
 pnpm typecheck
 
-# Remove generated lib/ and bin/ directories (preserves wasm/ assets)
+# Remove generated build outputs
 pnpm clean
 ```
 
-### VS Code Extension Development
+## Testing
 
-The extension in `editors/vscode/` is managed separately from the root workspace:
+Run the test suite for any area you modify:
+
+```bash
+# Vite plugin tests (unit and integration)
+pnpm --filter @gcss/vite test
+```
+
+The VS Code extension in `editors/vscode/` is installed and tested separately:
 
 ```bash
 cd editors/vscode
@@ -75,31 +64,22 @@ pnpm build
 pnpm test
 ```
 
-## Coding & Formatting Guidelines
+## Coding Guidelines
 
-- Follow `.editorconfig` (UTF-8, LF, 2-space indentation, final newline).
-- Write strict TypeScript (`strict`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`).
-- Keep browser entrypoints (`@gcss/browser`, `@gcss/lsp`) free of `node:*` imports.
-- Do not commit generated artifacts (`lib/`, `bin/`, `*.wasm`, `*.vsix`, `node_modules/`, `dist/`, `.env*`).
+- Follow `.editorconfig` (UTF-8, LF line endings, 2-space indentation, final newline).
+- Write strict TypeScript matching `tsconfig.json` (`strict`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`).
+- Keep browser-targeted code free of `node:*` imports.
+- Do not commit generated artifacts (`lib/`, `bin/`, `dist/`, `node_modules/`, `*.vsix`, `.env*`).
 
-## Reporting Bugs & Proposing Changes
+## Pull Requests
 
-1. Search existing [issues](https://github.com/sorabhorg/dotgcss/issues) first.
-2. For bugs, include:
-   - GCSS version (`gcss --version`) and runtime mode (native binary vs WASM fallback)
-   - OS, architecture, and Node.js version
-   - Minimal `.gcss` reproduction snippet
-   - Actual vs expected output and any diagnostic codes (`GCSS-*-001`)
-3. For features or breaking changes, open an issue to discuss scope before submitting a large pull request.
-
-## Pull Request Checklist
-
-- Changes stay strictly scoped to the intended package(s).
-- `pnpm build` and `pnpm typecheck` succeed with zero errors.
-- Relevant tests (including `editors/vscode` tests if modified) pass.
-- READMEs and documentation match actual behavior and CLI flags.
-- No secrets, local paths, or unrequested generated binaries are included.
+- Keep changes focused on the issue or package you intend to modify.
+- Verify that `pnpm build` and `pnpm typecheck` succeed without errors.
+- Ensure relevant tests pass.
+- Update documentation whenever user-facing behavior or CLI flags change.
+- Do not include secrets, local machine paths, or unrequested build outputs.
 
 ## License
 
-By contributing to `dotgcss`, you agree that your contributions will be licensed under the [Apache License, Version 2.0](./LICENSE).
+By contributing to GCSS, you agree that your contributions will be licensed
+under the [Apache License, Version 2.0](./LICENSE).
