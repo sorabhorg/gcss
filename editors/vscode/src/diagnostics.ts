@@ -49,10 +49,54 @@ function lineHasSuppression(range: Range, ignoredLines: Set<number>, expectedLin
 }
 
 /**
+ * Filters out false single-file WASM LSP diagnostics when the referenced local
+ * module file or its `@public` exported symbol genuinely exists on disk.
+ */
+function isResolvedByWorkspace(
+  d: GcssLikeDiagnostic,
+  resolveModule?: (specifier: string) => boolean,
+  importedVariables?: Set<string>,
+  importedMixins?: Set<string>,
+): boolean {
+  if (resolveModule) {
+    const modMatch = /module\s+['"`]([^'"`]+)['"`]\s+not\s+found/i.exec(d.message);
+    if (modMatch) {
+      const spec = modMatch[1].trim();
+      if (spec.startsWith(".") && resolveModule(spec)) {
+        return true;
+      }
+    }
+  }
+
+  if (importedVariables && importedVariables.size > 0) {
+    const varMatch =
+      /(?:undefined|unknown|undeclared)\s+variable\s+['"`]?(\$[A-Za-z_][A-Za-z0-9_-]*)['"`]?/i.exec(
+        d.message,
+      );
+    if (varMatch && importedVariables.has(varMatch[1])) {
+      return true;
+    }
+  }
+
+  if (importedMixins && importedMixins.size > 0) {
+    const mixinMatch =
+      /(?:undefined|unknown|undeclared)\s+mixin\s+['"`]?([A-Za-z_][A-Za-z0-9_-]*)['"`]?/i.exec(
+        d.message,
+      );
+    if (mixinMatch && importedMixins.has(mixinMatch[1])) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
  * Merges GCSS LSP diagnostics and native CSS syntax diagnostics without duplicates.
  *
  * Precedence:
- * 1. All GCSS LSP diagnostics are preserved (already honor pragmas and type checks).
+ * 1. All GCSS LSP diagnostics are preserved (already honor pragmas and type checks),
+ *    except false single-file WASM diagnostics for local modules/exports verified on disk.
  * 2. CSS diagnostics on pragma-suppressed lines (`@gcss-ignore`, `@gcss-expect-error`) are dropped.
  * 3. CSS diagnostics overlapping masked GCSS spans are dropped to avoid false positives.
  * 4. CSS diagnostics overlapping or sharing the same line with a GCSS diagnostic are dropped
@@ -65,6 +109,9 @@ export function mergeDiagnostics(params: {
   maskedRanges: TextSpan[];
   ignoredLines: Set<number>;
   expectedLines: Set<number>;
+  resolveModule?: (specifier: string) => boolean;
+  importedVariables?: Set<string>;
+  importedMixins?: Set<string>;
 }): UnifiedDiagnostic[] {
   const {
     gcssDiagnostics,
@@ -73,12 +120,19 @@ export function mergeDiagnostics(params: {
     maskedRanges,
     ignoredLines,
     expectedLines,
+    resolveModule,
+    importedVariables,
+    importedMixins,
   } = params;
+
+  const activeGcssDiagnostics = gcssDiagnostics.filter(
+    (d) => !isResolvedByWorkspace(d, resolveModule, importedVariables, importedMixins),
+  );
 
   const result: UnifiedDiagnostic[] = [];
   const seen = new Set<string>();
 
-  for (const d of gcssDiagnostics) {
+  for (const d of activeGcssDiagnostics) {
     const key = `${d.range.start.line}:${d.range.start.character}:${d.message}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -102,7 +156,7 @@ export function mergeDiagnostics(params: {
       continue;
     }
 
-    const overlapsGcss = gcssDiagnostics.some(
+    const overlapsGcss = activeGcssDiagnostics.some(
       (g) => rangesOverlap(g.range, d.range) || g.range.start.line === d.range.start.line,
     );
     if (overlapsGcss) {
