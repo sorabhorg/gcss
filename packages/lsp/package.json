@@ -11,12 +11,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sorabhorg/dotgcss.git",
+    "url": "git+https://github.com/sorabhorg/gcss.git",
     "directory": "packages/lsp"
   },
-  "homepage": "https://github.com/sorabhorg/dotgcss#readme",
+  "homepage": "https://github.com/sorabhorg/gcss#readme",
   "bugs": {
-    "url": "https://github.com/sorabhorg/dotgcss/issues"
+    "url": "https://github.com/sorabhorg/gcss/issues"
   },
   "keywords": [
     "dotgcss",
