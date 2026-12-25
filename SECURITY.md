@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Security updates are currently applied to the latest `1.0.x` release line:
+Security updates are applied to the current `1.0.x` release line:
 
 | Version | Supported |
 | --- | --- |
@@ -11,33 +11,38 @@ Security updates are currently applied to the latest `1.0.x` release line:
 
 ## Reporting a Vulnerability
 
-**Please do not report security vulnerabilities through public GitHub issues.**
+Do not report security vulnerabilities through public GitHub Issues.
 
-Send reports privately to:
+Send reports privately by email to [support@sorabh.org](mailto:support@sorabh.org)
+with the subject line:
 
-- **Email:** [support@sorabh.org](mailto:support@sorabh.org)
-- **Subject:** `[SECURITY] dotgcss — <short summary>`
+```text
+[SECURITY] GCSS — <short summary>
+```
 
-Please include as much of the following as possible:
+Please include:
 
-- Affected package(s) and version(s) (`dotgcss`, `@gcss/browser`, `@gcss/lsp`, `@gcss/vite`, or VS Code extension)
-- Description of the vulnerability and potential impact
-- Steps to reproduce or a minimal proof-of-concept `.gcss` / script
-- Environment details (OS, architecture, Node.js version, browser, native binary vs WASM)
-- Suggested fix or mitigation, if you have one
+- Affected package(s) and version(s)
+- A clear description of the vulnerability and its potential impact
+- Steps to reproduce or a minimal proof of concept
+- Relevant environment details (OS, architecture, Node.js version, or browser)
+- Any suggested fix or mitigation
 
-### Response Timeline
+Never include credentials, tokens, `.npmrc` files, or private keys in reports,
+issues, or pull requests.
+
+## Security Issues vs. Ordinary Bugs
+
+Use this private security channel only for issues that affect confidentiality,
+integrity, or availability—such as code execution, path traversal, or unsafe
+handling of untrusted input.
+
+Report ordinary bugs (such as syntax or compilation errors, incorrect CSS
+output, editor glitches, or feature requests) on
+[GitHub Issues](https://github.com/sorabhorg/gcss/issues).
+
+## Response Timeline
 
 - **Acknowledgment:** Within 72 hours
-- **Initial assessment / triage:** Within 7 days
+- **Initial assessment:** Within 7 days
 - **Fix and disclosure:** Coordinated privately once a verified fix is ready
-
-## Security Scope & Considerations
-
-- **Runtime binary resolution:** `dotgcss` spawns native binaries using argument arrays (without a shell) and honors `GCSS_BINARY_PATH`.
-- **WebAssembly execution:**
-  - `@gcss/browser` and `@gcss/lsp` execute Go WebAssembly modules via `wasm_exec.js`.
-  - In Node.js, `wasm_exec.js` is evaluated via `node:vm` (`vm.runInThisContext`). Only load `wasm_exec.js` and `.wasm` files from trusted, integrity-verified sources.
-  - In browsers, passing a custom `wasmExecUrl` injects a `<script>` tag; ensure custom URLs are same-origin or trusted and covered by an appropriate Content Security Policy (CSP).
-- **VS Code Extension:** Loads `@gcss/lsp` WebAssembly in-process and masks `.gcss` files strictly in memory for CSS IntelliSense and validation.
-- **No secrets in repo:** Never submit credentials, tokens, `.npmrc` files, or private keys in issues or pull requests.
