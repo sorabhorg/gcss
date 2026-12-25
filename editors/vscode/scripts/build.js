@@ -26,10 +26,13 @@ async function main() {
   // Pure testable modules bundle (used by Node regression tests without vscode host).
   await esbuild.build({
     entryPoints: [
+      path.join(extRoot, "src", "configManager.ts"),
       path.join(extRoot, "src", "cssMask.ts"),
       path.join(extRoot, "src", "cssService.ts"),
+      path.join(extRoot, "src", "diagnosticFormatter.ts"),
       path.join(extRoot, "src", "diagnostics.ts"),
       path.join(extRoot, "src", "lspBridge.ts"),
+      path.join(extRoot, "src", "typeSuggestions.ts"),
     ],
     bundle: true,
     platform: "node",
